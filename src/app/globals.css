@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #00d992;
+  --color-primary-soft: #2fd6a1;
+  --color-primary-deep: #10b981;
+  --color-on-primary: #101010;
+  --color-ink: #f2f2f2;
+  --color-ink-strong: #ffffff;
+  --color-body: #bdbdbd;
+  --color-mute: #8b949e;
+  --color-hairline: #3d3a39;
+  --color-hairline-soft: #b8b3b0;
+  --color-canvas: #101010;
+  --color-canvas-soft: #1a1a1a;
+  --color-canvas-text-soft: #f5f6f7;
+
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #101010;
+    color: #f2f2f2;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "calt" 1, "rlig" 1;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #101010;
+    color: #f2f2f2;
+    min-height: 100vh;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #2fd6a1;
+    outline-offset: 2px;
+  }
+}
+
+.section-dashed-divider {
+  border-top: 1px dashed rgba(79, 93, 117, 0.4);
+}
+
+.green-divider-band {
+  border-top: 2px solid #00d992;
+  border-bottom: 2px solid #00d992;
+  background-color: #101010;
+}
+
+.card-hover-glow {
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.card-hover-glow:hover {
+  box-shadow: 0 0 15px rgba(92, 88, 85, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
