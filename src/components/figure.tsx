@@ -108,20 +108,11 @@ export function Figure({
   return (
     <>
       <figure className="flex flex-col rounded-[8px] border border-[#3d3a39] bg-[#101010] p-4 sm:p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="rounded-full border border-[#3d3a39] bg-[#1a1a1a] px-3 py-0.5 font-mono text-[12px] font-medium text-[#f2f2f2]">
-            {figure.figureNumber}
-          </span>
-          <span className="font-mono text-[12px] text-[#8b949e]">
-            PDF p. {figure.pdfPage}
-          </span>
-        </div>
-
         {hasStaticFile ? (
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            aria-label={`Open ${figure.figureNumber} in large view`}
+            aria-label={`Open ${figure.title} in large view`}
             className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-[#3d3a39] bg-[#ffffff] p-2 text-left transition-colors hover:border-[#2fd6a1]"
           >
             <Image
@@ -137,7 +128,7 @@ export function Figure({
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            aria-label={`Open ${figure.figureNumber} in large view`}
+            aria-label={`Open ${figure.title} in large view`}
             className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-[#3d3a39] bg-[#1a1a1a] text-left transition-colors hover:border-[#2fd6a1]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -180,7 +171,7 @@ export function Figure({
             <p className="mt-1 max-w-md text-[13px] leading-[20px] text-[#bdbdbd]">
               {isCheckingStorage
                 ? "Checking saved figure slot..."
-                : `Click anywhere in this box or drop an image for ${figure.figureNumber} (PDF page ${figure.pdfPage}).`}
+                : `Click anywhere in this box or drop an image for ${figure.title}.`}
             </p>
 
             <code className="mt-3 rounded-[4px] border border-[#3d3a39] bg-[#101010] px-2.5 py-1 font-mono text-[12px] text-[#f5f6f7]">
@@ -217,7 +208,7 @@ export function Figure({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${figure.figureNumber} enlarged view`}
+          aria-label={`${figure.title} enlarged view`}
           onClick={() => setIsModalOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
         >
@@ -228,7 +219,7 @@ export function Figure({
             <div className="flex items-center justify-between gap-3 border-b border-[#3d3a39] bg-[#1a1a1a] px-4 py-3">
               <div className="min-w-0">
                 <p className="truncate font-mono text-[13px] font-semibold text-[#ffffff]">
-                  {figure.figureNumber} — {figure.title}
+                  {figure.title}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
