@@ -122,7 +122,7 @@ export function Figure({
             type="button"
             onClick={() => setIsModalOpen(true)}
             aria-label={`Open ${figure.figureNumber} in large view`}
-            className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-[#3d3a39] bg-[#1a1a1a] text-left transition-colors hover:border-[#2fd6a1]"
+            className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-[#3d3a39] bg-[#ffffff] p-2 text-left transition-colors hover:border-[#2fd6a1]"
           >
             <Image
               src={figure.src}
@@ -254,22 +254,24 @@ export function Figure({
             </div>
 
             <div className="flex-1 overflow-auto bg-[#101010] p-4">
-              {hasStaticFile ? (
-                <Image
-                  src={figure.src}
-                  alt={figure.alt}
-                  width={1600}
-                  height={1100}
-                  className="mx-auto h-auto max-h-[74vh] w-auto max-w-full object-contain"
-                />
-              ) : storedAsset ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={storedAsset.dataUrl}
-                  alt={figure.alt}
-                  className="mx-auto h-auto max-h-[74vh] w-auto max-w-full object-contain"
-                />
-              ) : null}
+              <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[6px] bg-[#ffffff] p-3">
+                {hasStaticFile ? (
+                  <Image
+                    src={figure.src}
+                    alt={figure.alt}
+                    width={1600}
+                    height={1100}
+                    className="mx-auto h-auto max-h-[72vh] w-auto max-w-full object-contain"
+                  />
+                ) : storedAsset ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={storedAsset.dataUrl}
+                    alt={figure.alt}
+                    className="mx-auto h-auto max-h-[72vh] w-auto max-w-full object-contain"
+                  />
+                ) : null}
+              </div>
             </div>
 
             <div className="border-t border-[#3d3a39] bg-[#1a1a1a] px-4 py-2.5 text-[12px] leading-[18px] text-[#bdbdbd]">
